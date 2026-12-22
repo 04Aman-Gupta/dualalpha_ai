@@ -1,0 +1,23 @@
+# Core dependencies (installed & verified)
+numpy>=1.26
+pandas>=2.2
+scipy>=1.12
+scikit-learn>=1.4
+torch>=2.2
+xgboost>=2.0
+plotly>=5.20
+matplotlib>=3.8
+pymupdf>=1.24
+
+# Web dashboard & API (installed & verified)
+streamlit==1.50.0
+fastapi>=0.111
+uvicorn>=0.30
+
+# Optional plug-in upgrades (real data, neural RAG/NLP)
+# yfinance>=0.2.40
+# sentence-transformers>=3.0
+# faiss-cpu>=1.8
+# rank_bm25>=0.2.2
+# transformers>=4.42
+# pytest>=8.0
