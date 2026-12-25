@@ -95,6 +95,24 @@ def _fetch_live_stock(ticker: str):
     return {"hist": hist, "info": info, "news": news_items}
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def _get_fx_rate(from_curr: str, to_curr: str) -> float:
+    """Fetch live FX rate when yfinance reports financials in a different currency (e.g., INFY.NS USD->INR)."""
+    if not from_curr or not to_curr or from_curr == to_curr:
+        return 1.0
+    try:
+        import yfinance as yf  # type: ignore
+        px = yf.Ticker(f"{from_curr}{to_curr}=X").history(period="5d")
+        if px is not None and not px.empty:
+            return float(px["Close"].iloc[-1])
+    except Exception:
+        pass
+    # Sensible fallback for USD -> INR if FX lookup is unavailable
+    if from_curr == "USD" and to_curr == "INR":
+        return 85.0
+    return 1.0
+
+
 def _analyze_live_ticker(ticker: str, pdf_passages: list | None = None) -> dict | None:
     """Shared live analysis helper returning plain-English signals, DCF, and verdict."""
     data = _fetch_live_stock(ticker)
@@ -146,11 +164,24 @@ def _analyze_live_ticker(ticker: str, pdf_passages: list | None = None) -> dict 
     else:
         news_sent, news_risk = 0.0, 0.0
 
+    # Align financial statement currency with trading currency (fixes INFY.NS USD vs INR!)
+    px_curr = str(info.get("currency") or ("INR" if ticker.upper().endswith((".NS", ".BO")) else "USD")).upper()
+    fin_curr = str(info.get("financialCurrency") or px_curr).upper()
+    fx = _get_fx_rate(fin_curr, px_curr)
+
     shares = float(info.get("sharesOutstanding") or 1.0)
-    fcf_ps = max(0.5, fcf_total / shares) if fcf_total > 0 else max(0.5, latest_px * 0.035)
-    total_debt = float(info.get("totalDebt") or 0.0)
-    total_cash = float(info.get("totalCash") or 0.0)
-    net_debt_ps = (total_debt - total_cash) / shares if shares > 1 else 0.0
+    fcf_total_fx = fcf_total * fx
+    net_inc_fx = net_inc * fx
+    eps_fx = (net_inc_fx / shares) if (shares > 1 and net_inc_fx > 0) else (latest_px * 0.04)
+    fcf_raw_ps = (fcf_total_fx / shares) if (shares > 1 and fcf_total_fx > 0) else 0.0
+    # Normalized owner-earnings floor for capex-heavy firms or banks where FCF is None/depressed
+    fcf_ps = max(0.5, fcf_raw_ps if fcf_raw_ps >= 0.015 * latest_px else max(fcf_raw_ps, 0.70 * eps_fx))
+
+    sector = str(info.get("sector") or "")
+    total_debt = float(info.get("totalDebt") or 0.0) * fx
+    total_cash = float(info.get("totalCash") or 0.0) * fx
+    # Banks/Financials carry deposits/funding liabilities as operating inventory, not corporate net debt
+    net_debt_ps = 0.0 if "Financial" in sector else ((total_debt - total_cash) / shares if shares > 1 else 0.0)
     beta = float(info.get("beta") or 1.0)
     dcf_row = pd.Series({
         "fcf_per_share": fcf_ps,
