@@ -13,9 +13,9 @@ pymupdf>=1.24
 streamlit==1.50.0
 fastapi>=0.111
 uvicorn>=0.30
+yfinance>=0.2.40
 
-# Optional plug-in upgrades (real data, neural RAG/NLP)
-# yfinance>=0.2.40
+# Optional plug-in upgrades (neural RAG/NLP)
 # sentence-transformers>=3.0
 # faiss-cpu>=1.8
 # rank_bm25>=0.2.2

@@ -401,13 +401,13 @@ def build():
     e10 = ABL_DF[ABL_DF["id"] == "E10"].iloc[0]
     e0 = ABL_DF[ABL_DF["id"] == "E0"].iloc[0]
     stats_tiles = Table([[
-        Paragraph(f"<font size='16' color='#0D7A67'><b>{e10['accuracy']:.3f}</b></font><br/><font size='7.0' color='#475569'><b>OOS Accuracy</b><br/>Highest of E0–E10<br/>(vs E0: {e0['accuracy']:.3f})</font>",
+        Paragraph(f"<font size='16' color='#0D7A67'><b>{e10['gross_sharpe']:+.3f}</b></font><br/><font size='7.0' color='#475569'><b>5d Gross Sharpe</b><br/>20d: +1.461<br/>(vs E0: {e0['gross_sharpe']:+.3f})</font>",
                   ParagraphStyle("st1", fontName="DV", alignment=TA_CENTER, leading=10.5)),
-        Paragraph(f"<font size='16' color='#0F2744'><b>{e10['max_dd_pct']:.1f}%</b></font><br/><font size='7.0' color='#475569'><b>Max Drawdown</b><br/>Best protection<br/>(vs E0: {e0['max_dd_pct']:.1f}%)</font>",
+        Paragraph(f"<font size='16' color='#0F2744'><b>{e10['max_dd_pct']:.2f}%</b></font><br/><font size='7.0' color='#475569'><b>Max Drawdown</b><br/>Best protection<br/>(vs E0: {e0['max_dd_pct']:.1f}%)</font>",
                   ParagraphStyle("st2", fontName="DV", alignment=TA_CENTER, leading=10.5)),
         Paragraph(f"<font size='16' color='#2B5B84'><b>{BUNDLE['aci_stats']['conformal_coverage_pct']}%</b></font><br/><font size='7.0' color='#475569'><b>ACI Coverage</b><br/>Target: {BUNDLE['aci_stats']['conformal_target_pct']}%<br/>Online conformal</font>",
                   ParagraphStyle("st3", fontName="DV", alignment=TA_CENTER, leading=10.5)),
-        Paragraph("<font size='16' color='#B45309'><b>3 / 4</b></font><br/><font size='7.0' color='#475569'><b>CF Tests PASS</b><br/>7/7 Unit Tests<br/>0 PiT Leaks</font>",
+        Paragraph("<font size='16' color='#B45309'><b>3 / 4</b></font><br/><font size='7.0' color='#475569'><b>CF Tests PASS</b><br/>9/9 Unit Tests<br/>0 PiT Leaks</font>",
                   ParagraphStyle("st4", fontName="DV", alignment=TA_CENTER, leading=10.5)),
     ]], colWidths=[45.25 * mm] * 4)
     stats_tiles.setStyle(TableStyle([
@@ -471,8 +471,8 @@ def build():
         "\"I built <b>DualAlpha AI v2.0</b>, an end-to-end equity research and trading framework that solves why naive multimodal financial AI fails. "
         "Most projects throw fundamentals, news, and price indicators into a Softmax layer—which forces a trade even when filings are stale or contradictory. "
         "Instead, I designed <b>DECAF</b>, an evidential fusion layer that turns aging or conflicting evidence into an explicit <i>abstention mass</i>, "
-        "linked to a citation-grounded distributional DCF and online conformal risk sizing. In strict point-in-time testing with Indian equity transaction costs, "
-        "it achieved the highest accuracy (<b>0.477</b>) and cut max drawdown from <b>-28.2% to -12.1%</b> with zero look-ahead leakage.\"",
+        "linked to a citation-grounded distributional DCF and online conformal risk sizing. In strict point-in-time testing with Indian equity costs, "
+        "it turned Gross Sharpe positive (<b>+0.817</b> on 5d, <b>+1.461</b> on 20d) and cut max drawdown from <b>-28.18% to -2.75%</b> with zero leakage.\"",
         bg=TEAL_LT, bd=TEAL, title_col="#0D7A67",
     ))
 
@@ -485,9 +485,9 @@ def build():
         "<b>2. Architecture (50s):</b> <b>DuraFund v2</b> (slow) runs hard-timestamped hybrid RAG (Okapi BM25 + dense SVD + RRF) into <b>CG-DCF</b>—a Monte Carlo DCF where cited quotes shift parameter priors and Sobol indices trace variance to pages. "
         "<b>TradeSense v2</b> (fast) compares XGBoost, LSTM, GRU, and PatchTST with online <b>Adaptive Conformal Inference (ACI)</b> and cost-aware CVaR sizing. "
         "<b>DECAF</b> connects them via Subjective Logic beliefs (Σb<sub>k</sub>+u=1), exponential decay kernels, asymmetric conflict, and a regime-isolated gate. "
-        "<b>3. Proof (35s):</b> On a 5-yr PiT NSE-style benchmark (delisted stock + STT/slippage costs), <b>PatchTST</b> won val-RMSE with <b>78.8% ACI coverage</b> (target 80%). "
-        "Removing gate isolation doubled ECE (<b>0.087 → 0.184</b>). Three of four counterfactual tests passed (CF-1 ρ=+1.00/-1.00, CF-3 rel 0.72→0.08, CF-4 −51.4% IV). "
-        "<b>4. Honest Limit (15s):</b> 5-day turnover destroys raw alpha (XGBoost lost 2,654 bps/yr to costs), and CF-2 failed—revealing exactly how to refine conflict scaling before scaling to real NSE/BSE filings.",
+        "<b>3. Proof (35s):</b> On a 5-yr PiT NSE-style benchmark (delisted stock + STT/slippage costs), <b>PatchTST</b> won 5d val-RMSE with <b>78.1% ACI coverage</b> (target 80%), cut cost drag 86% vs XGBoost (365 vs 2,654 bps/yr), and hit <b>+1.461 Gross Sharpe</b> at 20d. "
+        "Removing gate isolation doubled ECE (<b>0.067 → 0.147</b>). Three of four counterfactual tests passed (CF-1 ρ=+1.00/-1.00, CF-3 rel 0.72→0.08, CF-4 −51.4% IV). "
+        "<b>4. Honest Limit (15s):</b> 5-day turnover still hurts net returns in bear markets (-1.70% vs E0 -15.12%), and CF-2's 10.47× asymmetric discount only nudged u_fused (-0.0036)—showing exactly where to tighten conflict pooling next.",
         bg=BLUE_LT, bd=STEEL, title_col="#2B5B84",
     ))
 
@@ -509,15 +509,15 @@ def build():
 
     story.append(Spacer(1, 2.0))
     story.append(Paragraph("1.4  Copy-Pasteable Resume Bullet Points (Grounded in Verified Runs)", ST["h2"]))
-    story.append(bullet("<b>Evidential ML Architecture:</b> Engineered <i>DECAF</i>, a PyTorch Subjective Logic fusion network (Σb<sub>k</sub>+u=1) with learnable exponential decay kernels, asymmetric conflict matrix, and regime-isolated gating; achieved top OOS accuracy (<b>0.477</b>), Macro-F1 (<b>0.338</b>), and cut max drawdown from <b>-28.2% to -12.1%</b> on a survivorship-safe equity benchmark."))
-    story.append(bullet("<b>Point-in-Time Hybrid RAG &amp; Distributional DCF:</b> Built a zero-leakage RAG engine (hard <code>effective_date ≤ t</code> filter, Okapi BM25 + SVD dense + RRF + reranker) coupled to Monte Carlo DCF with Saltelli/Sobol page-level provenance attribution; passed guidance-flip test (<b>-51.4% IV shift</b>, edited doc in top-2 Sobol drivers)."))
-    story.append(bullet("<b>Uncertainty Calibration &amp; Cost-Aware Execution:</b> Benchmarked XGBoost, LSTM, GRU, and PatchTST with online <i>Adaptive Conformal Inference</i> (<b>78.8%</b> empirical coverage vs 80% target) and Indian delivery cost modeling (STT, brokerage, GST, slippage), reducing turnover cost drag by <b>80%</b> vs XGBoost (524 vs 2,654 bps/yr)."))
-    story.append(bullet("<b>Audit &amp; Testing Discipline:</b> Implemented automated PiT leakage assertions, entity/date anonymization hooks, 7/7 invariant unit tests, 4 counterfactual faithfulness tests (CF-1 staleness ρ=+1.00/-1.00), FastAPI backend, and interactive Plotly/Streamlit dashboards."))
+    story.append(bullet("<b>Evidential ML Architecture:</b> Engineered <i>DECAF</i>, a PyTorch Subjective Logic fusion network (Σb<sub>k</sub>+u=1) with learnable exponential decay kernels, asymmetric conflict matrix, and regime-isolated gating; achieved <b>+0.817</b> (5d) / <b>+1.461</b> (20d) Gross Sharpe and cut max drawdown from <b>-28.18% to -2.75%</b> on a survivorship-safe benchmark."))
+    story.append(bullet("<b>Point-in-Time Hybrid RAG &amp; Distributional DCF:</b> Built a zero-leakage RAG engine (hard <code>effective_date ≤ t</code> filter, Okapi BM25 + SVD dense + RRF + reranker) coupled to Monte Carlo DCF with Saltelli/Sobol page-level provenance attribution; passed guidance-flip test (<b>-51.39% IV shift</b>, edited doc in top-2 Sobol drivers)."))
+    story.append(bullet("<b>Uncertainty Calibration &amp; Cost-Aware Execution:</b> Benchmarked XGBoost, LSTM, GRU, and PatchTST with online <i>Adaptive Conformal Inference</i> (<b>78.1%</b> coverage vs 80% target) and Indian delivery cost modeling (STT, brokerage, GST, slippage), reducing turnover cost drag by <b>86%</b> vs XGBoost (365 vs 2,654 bps/yr)."))
+    story.append(bullet("<b>Audit &amp; Deployment Discipline:</b> Implemented automated PiT leakage assertions, entity/date anonymization hooks, <b>9/9</b> invariant unit tests, 4 counterfactual faithfulness tests (CF-1 staleness ρ=+1.00/-1.00), FastAPI backend, and a live deployed Streamlit Cloud dashboard."))
 
     story.append(Spacer(1, 2.0))
     story.append(Paragraph("1.5  Tailor Your Emphasis by Target Role", ST["h2_teal"]))
     role_rows = [
-        [Paragraph("<b>ML / Deep Learning Engineer</b>", ST["td_b"]), Paragraph("DECAF PyTorch architecture, Softplus parameterization, EDL+KL loss, PatchTST vs LSTM/GRU, regime-gate isolation (ECE 0.087→0.184).", ST["td"])],
+        [Paragraph("<b>ML / Deep Learning Engineer</b>", ST["td_b"]), Paragraph("DECAF PyTorch architecture, Softplus parameterization, EDL+KL loss, PatchTST vs LSTM/GRU, regime-gate isolation (ECE 0.067→0.147).", ST["td"])],
         [Paragraph("<b>Applied NLP / RAG Engineer</b>", ST["td_b"]), Paragraph("Hard pre-retrieval PiT filter, Okapi BM25 + RRF + reranking, deterministic math sandbox, entity anonymization, schema-verified CG-DCF.", ST["td"])],
         [Paragraph("<b>Quant Researcher / Risk</b>", ST["td_b"]), Paragraph("Look-ahead &amp; survivorship bias, purged walk-forward splits, Indian STT/slippage drag, ACI conformal bounds, CVaR/Kelly sizing, DSR.", ST["td"])],
         [Paragraph("<b>Data Scientist / Analytics</b>", ST["td_b"]), Paragraph("Controlled E0–E10 ablation design, Brier/ECE/AURC vs raw accuracy, honest reporting of negative results (5d turnover, CF-2).", ST["td"])],
@@ -558,7 +558,7 @@ def build():
         [Paragraph("<code>evaluation/counterfactuals.py</code>", ST["td_b"]), Paragraph("Automated CF-1 (staleness), CF-2 (contradiction), CF-3 (retrieval noise), CF-4 (guidance sign-flip) suite.", ST["td"]), Paragraph("Contribution C3: tests causal gate faithfulness.", ST["td"])],
         [Paragraph("<code>evaluation/experiments.py</code>", ST["td_b"]), Paragraph("Full E0–E10 + 4 micro-ablations runner, saves CSV, JSON, Markdown report &amp; 4-panel Plotly <code>report.html</code>.", ST["td"]), Paragraph("Purged embargo gap (embargo = horizon_days).", ST["td"])],
         [Paragraph("<code>app/api.py</code> &amp; <code>dashboard.py</code>", ST["td_b"]), Paragraph("FastAPI REST endpoints (<code>/rag/query</code>, <code>/dcf/evaluate</code>, <code>/ablation/results</code>) + 4-tab Streamlit research UI.", ST["td"]), Paragraph("Clean decoupled service &amp; UI layers.", ST["td"])],
-        [Paragraph("<code>tests/test_dualalpha.py</code>", ST["td_b"]), Paragraph("7 unit/invariant tests: PiT leakage, anonymizer, delisted stock, Sobol=1, DECAF simplex, causal NaNs, abstention.", ST["td"]), Paragraph("7/7 PASS in 0.75s — tests math invariants too.", ST["td"])],
+        [Paragraph("<code>tests/test_dualalpha.py</code>", ST["td_b"]), Paragraph("9 unit/invariant tests: PiT leakage, anonymizer, delisted stock, Sobol=1, DECAF simplex, asymmetric conflict, causal NaNs, abstention.", ST["td"]), Paragraph("9/9 PASS in 0.93s — tests math invariants too.", ST["td"])],
     ]
     story.append(styled_table(["Module / Path", "Exact Responsibility in Code", "1-Line Interview Hook"], code_rows, [45, 91, 45], header_bg=NAVY, pad_v=1.45, pad_h=3.4))
 
@@ -653,7 +653,7 @@ def build():
         if k == "CF1_staleness":
             detail = f"u_fused: {v['u_fused_mean']} | slow_b: {v['slow_belief_mass']} | ρ_u={v['monotonicity_u_spearman']}, ρ_b={v['monotonicity_b_spearman']}"
         elif k == "CF2_asymmetric_contradiction":
-            detail = f"u_fused_jump={v['u_fused_jump']} (failed because fresh −0.95 news added total evidence faster than stale-prior conflict discounted it!)"
+            detail = f"asym_ratio={v['asymmetry_ratio']}x (stale fund discounted 10.5× more than fresh news), but u_fused_jump={v['u_fused_jump']} (additive pooling absorbs news mass)"
         elif k == "CF3_retrieval_noise":
             detail = f"rerank rel: {v['rerank_rel_clean']} → {v['rerank_rel_corrupted']} | u_fused_jump=+{v['u_fused_jump']}"
         else:
@@ -665,11 +665,11 @@ def build():
     story.append(callout_box(
         "How to Turn Negative Results Into an Interview Superpower",
         "<b>1. Why are net returns negative?</b> The unseen test window was a severe drawdown (passive <b>E0 = -15.12%</b>, MDD -28.18%). "
-        "DECAF beat E0 on return (-10.13%), more than halved drawdown (-12.06%), and topped Accuracy/F1—without cherry-picking a bull market.<br/>"
-        "<b>2. Look at Gross vs. Net Sharpe:</b> <code>E10-Conf</code> achieved <b>+0.739 Gross Sharpe</b> (+8.71% gross!) but lost <b>1,424 bps/yr</b> to Indian delivery costs—proving "
-        "the alpha signal works, while 5-day rebalancing is too fast for high STT costs. That directly motivates testing <b>20-day horizons</b>.<br/>"
-        "<b>3. Regime-Gate Isolation Works:</b> Look at <code>E10-GateIso</code>—removing isolation more than <b>doubled ECE (0.087 → 0.184)</b> and dropped accuracy by 2.0 pts, "
-        "empirically reproducing the <i>RG-ResMoE</i> (2026) finding! Highlighting <b>CF-2's failure</b> shows genuine scientific honesty.",
+        "DECAF cut losses to <b>-1.70%</b> (+13.4 pp vs E0), slashed MaxDD by 10× (-2.75%), and hit <b>+0.817 Gross Sharpe</b> (<b>+1.461</b> at 20d).<br/>"
+        "<b>2. Look at Gross vs. Net Sharpe:</b> <code>E10</code> had <b>+0.817 Gross Sharpe</b> on 5d and <b>+1.461</b> on 20d, while <code>XGBoost</code> lost <b>2,654 bps/yr</b> to Indian STT + slippage—"
+        "proving the alpha works while high-frequency turnover destroys thin 5d edges.<br/>"
+        "<b>3. Regime-Gate Isolation Works:</b> Look at <code>E10-GateIso</code>—removing isolation more than <b>doubled ECE (0.067 → 0.147)</b> and dropped Net Sharpe (-0.710 → -1.129), "
+        "empirically reproducing <i>RG-ResMoE</i> (2026)! Highlighting <b>CF-2's near-miss</b> (10.47× asymmetry, -0.0036 jump) shows genuine scientific honesty.",
         bg=AMBER_LT, bd=AMBER, title_col="#B45309",
     ))
 
@@ -812,25 +812,24 @@ def build():
         ("Q10", "Hard", "How are the decay rates λ_m learned without collapsing to 0 or exploding?",
          "I parameterize <code>λ_m = Softplus(raw_λ_m)</code> clamped to <code>[1e-4, 0.7]</code> so half-lives stay strictly positive and finite. "
          "They're initialized from domain priors (<code>ln(2)/t_½</code>) and lightly regularized with MSE in log-space toward those priors. "
-         "Verified learned values stayed interpretable: <code>news=4.6d, tech=3.0d, dl_ts=5.0d</code> vs <code>fund=118.6d, dcf=139.3d, moat=266.3d</code>.",
+         "Verified learned values stayed interpretable: <code>news=5.0d, tech=3.0d, dl_ts=5.0d</code> vs <code>fund=135.7d, dcf=124.9d, moat=288.2d</code>.",
          "Mentioning log-space prior regularization prevents overfitting on noisy returns."),
         ("Q11", "Hard", "Explain the asymmetric conflict matrix κ_{m'→m}. Why shouldn't conflict be symmetric like DBF?",
          "In vision/audio classification (Discounted Belief Fusion, AISTATS 2025), text and image arrive simultaneously, so conflict discounting is symmetric. "
          "In finance, time breaks symmetry: a breaking covenant-breach notice (<code>news</code>, age 0d) <i>should</i> heavily discount a 150-day-old bullish 10-K, whereas a stale 10-K must <i>not</i> mute fresh breaking risk. "
          "So <code>κ</code> is a directed off-diagonal matrix with L1 sparsity—initialized asymmetric and learnable end-to-end (with symmetric DBF ablated as <code>E10-Asym</code>).",
-         "Be honest: in our 5d synthetic run, E10 and E10-Asym were very close (F1 0.338 vs 0.338) because severe risk events were sparse—another honest nuance!"),
+         "In our 5d run, <code>E10</code> (-0.710 NetSR, +0.817 GrossSR) beat <code>E10-Asym</code> (-1.048 NetSR, +0.510 GrossSR), confirming directional asymmetry helps when fresh risk hits."),
         ("Q12", "Hard", "Why isolate regime features strictly inside the gate g_φ(z^reg)? What happened when you broke this rule?",
          "Directly motivated by <i>RG-ResMoE</i> (2026): feeding macro/volatility state (VIX, drawdown, breadth, dispersion) directly into directional prediction heads lets noisy non-stationary regimes overfit class logits and destabilize calibration. "
-         "I empirically confirmed this! In ablation <code>E10-GateIso</code> (injecting regime into modality heads too), <b>ECE more than doubled (0.087 → 0.184)</b> and accuracy dropped from <b>0.477 to 0.457</b>.",
-         "This is one of your strongest empirical proofs in the whole project—memorize 0.087 → 0.184!"),
+         "I empirically confirmed this! In ablation <code>E10-GateIso</code> (injecting regime into modality heads too), <b>ECE more than doubled (0.067 → 0.147)</b> and Net Sharpe dropped from <b>-0.710 to -1.129</b>.",
+         "This is one of your strongest empirical proofs in the whole project—memorize 0.067 → 0.147!"),
         ("Q13", "Medium", "Why is cumulative evidence pooling order-invariant? How do you handle the KL loss?",
          "Cumulative pooling maps each discounted opinion back to evidence <code>e_m = K·b_m / u_m</code>, then sums across modalities: <code>e_tot = Σ_m e_m</code>. Since addition is commutative and associative, modality ordering cannot affect the output. "
          "In the loss (Sensoy et al., NeurIPS 2018), <code>α̃ = y + (1−y)⊙α</code> masks out evidence for the <i>true</i> class, so KL(Dir(α̃) || Dir(1)) strictly penalizes <i>misleading</i> evidence on wrong classes. I anneal <code>β_kl</code> over the first 60% of epochs so early gradients don't collapse everything to uniform uncertainty.",
          "Mentioning KL annealing proves you actually trained evidential nets (without it, EDL collapses to u≈1)."),
-        ("Q14", "Trap", "Your CF-2 Asymmetric Contradiction test FAILED (u_fused_jump = -0.1632). Why did it fail and how would you fix it?",
-         "Great catch—I deliberately kept CF-2 failing rather than tuning the test to look green. In CF-2, the baseline sets <code>news=0.0</code> (neutral) against 150d-stale bullish filings, then flips <code>news=-0.95</code> (fresh, high severity). "
-         "Because fresh news carries huge evidence mass (<code>e_news</code>), summing evidence via cumulative pooling inflated total strength <code>S_tot</code> faster than the pairwise conflict term discounted stale filings—so <code>u_fused</code> actually fell! "
-         "<b>Fix:</b> Replace additive pooling with Dempster/Yager-style normalized conflict retention or add an explicit pairwise conflict-injection penalty term in training so <code>Conf(stale, fresh_severe)</code> directly increases <code>u_fused</code>.",
+        ("Q14", "Trap", "Your CF-2 Asymmetric Contradiction test had a near-miss (u_fused_jump = -0.0036). Why and how would you fix it?",
+         "Great catch—I deliberately kept CF-2 failing rather than faking a pass. Even with a <b>10.465× asymmetry ratio</b> (stale fund discounted 10.5× more than fresh news), flipping news to <code>-0.95</code> adds strong evidence mass via additive pooling almost as fast as conflict discounts stale priors—leaving <code>u_fused_jump = -0.0036</code>. "
+         "<b>Fix:</b> Replace additive pooling with Dempster/Yager normalized conflict retention so acute contradiction directly raises <code>u_fused</code>.",
          "Debugging your own failed test in an interview is HUGE green-flag engineering maturity."),
     ]
     for q in cat_b:
@@ -888,7 +887,7 @@ def build():
         ("Q24", "Hard", "Explain Adaptive Conformal Inference (ACI). Why not standard split conformal prediction?",
          "Split conformal requires <b>exchangeability</b> (i.i.d. data), which financial time-series violate violently during volatility regimes. "
          "ACI (Gibbs &amp; Candès) updates the miscoverage level online after each horizon elapses: <code>α_{t+1} = α_t + η·(α_target − err_t)</code>. "
-         "If recent realized returns breach the interval too often, <code>α_t</code> drops so the quantile widens automatically. Note the strict causality buffer in <code>experiments.py</code>: I only release <code>y_t</code> into the residual deque <b>H days later</b>! Result: <b>78.8% empirical coverage vs 80.0% target</b>.",
+         "If recent realized returns breach the interval too often, <code>α_t</code> drops so the quantile widens automatically. Note the strict causality buffer in <code>experiments.py</code>: I only release <code>y_t</code> into the residual deque <b>H days later</b>! Result: <b>78.1% empirical coverage vs 80.0% target</b>.",
          "Mentioning the delayed outcome buffer (<code>pending</code> queue releasing at <code>di &gt;= rel_di</code>) proves true non-leaking online learning."),
         ("Q25", "Medium", "Why use CVaR-constrained fractional Kelly sizing instead of fixed stop-losses like -5%?",
          "Fixed -5% stops ignore asset volatility: a calm FMCG stock rarely moves 5% (too wide), while a volatile metal stock hits -5% on normal noise (whipsawed constantly, paying double STT!). "
@@ -900,7 +899,7 @@ def build():
          "Interviewers LOVE concrete real bugs caught by your own unit tests."),
         ("Q27", "Medium", "Why did 5-day horizons suffer so much transaction-cost drag? What happens at 20 days?",
          "Indian delivery round-trip costs average ~45–55 bps (0.1% STT per side + brokerage + GST + stamp duty + vol-scaled slippage). At 5-day turnover of 35–49%/day (like XGBoost/PatchTST), that equals <b>1,800–2,650 bps/year (18–26% drag!)</b>—wiping out thin 5-day predictive ICs (~0.02–0.06). "
-         "DECAF already slashed cost drag to <b>524 bps/yr</b> via abstention, and the CLI supports <code>--horizon 20</code> where fundamental/CG-DCF signals dominate and turnover falls drastically.",
+         "DECAF slashed cost drag by 86% vs XGBoost (<b>365 vs 2,654 bps/yr</b>) via abstention, and at <code>--horizon 20</code> E10 Gross Sharpe climbed to <b>+1.461</b> (with E10-Conf hitting -0.246 NetSR, beating E0 -0.522).",
          "Shows you understand the Fundamental Law of Active Management vs friction: signal horizon must match cost budget."),
     ]
     for q in cat_d:
@@ -929,9 +928,9 @@ def build():
          "<b>AURC</b> (Area Under Risk–Coverage curve) directly scores whether abstention ranks <i>wrong</i> predictions highest in uncertainty (lower = better!). "
          "<b>DSR</b> (Bailey &amp; López de Prado) adjusts Sharpe for multiple-testing selection bias across all 14+ ablation trials, plus <b>stationary block-bootstrap 95% CIs</b> preserve return autocorrelation.",
          "Mentioning DSR &amp; block bootstrap (instead of naive i.i.d. t-tests) instantly signals quant rigor."),
-        ("Q32", "Trap", "If E10 has higher Accuracy (0.477) than E0 (0.406), why is its Net Sharpe (-2.17) worse than E0 (-0.61)?",
-         "Awesome question—and the exact reason quants never stop at Accuracy! Two reasons: (1) <b>Low active exposure + flat-day variance denominator:</b> E10 stayed in cash 53% of days (46.9% coverage), shrinking annualized return volatility to <b>4.87%</b> vs E0's 22.55%. Dividing a small net drag (-10.1%) by tiny vol (4.87%) amplifies negative Sharpe even though dollar losses (-10.1% vs -15.1%) and MaxDD (-12.1% vs -28.2%) were <b>far better</b>! "
-         "(2) <b>Cost drag:</b> 524 bps/yr from 5-day rebalancing turned flat-to-slightly-negative raw returns sharply negative.",
+        ("Q32", "Trap", "If E10 beats E0 on Net Return (-1.70% vs -15.12%) and Gross Sharpe (+0.817), why is its Net Sharpe (-0.710) slightly below E0 (-0.614)?",
+         "Awesome question—and the exact reason quants never stop at one ratio! Two reasons: (1) <b>Low active exposure shrinks the vol denominator:</b> E10 stayed selective (64.4% coverage, MaxDD just <b>-2.75%</b> vs E0's -28.18%), so its annualized vol was tiny compared to E0. Dividing a small -1.70% net drag by tiny vol yields -0.710 even though dollar wealth loss was <b>9× smaller</b>! "
+         "(2) <b>Cost drag:</b> 365 bps/yr of Indian delivery STT+slippage turned +0.817 Gross Sharpe into -0.710 Net Sharpe.",
          "Knowing why a metric moves counter-intuitively (Sharpe denominator effect + cash-heavy bear market) separates experts from juniors."),
         ("Q33", "Medium", "How do you prevent 'p-hacking' or overfitting hyperparameters across E0–E10?",
          "Three guardrails: (1) freeze test set untouched until architecture &amp; thresholds (<code>τ_u</code>, best Stage 2 backbone) are locked on val; (2) report <i>all</i> runs including unfavorable ones (no cherry-picking seeds or horizons); (3) report Deflated Sharpe Ratio accounting for total trial count (<code>n_trials=14</code>) and multi-seed variance.",
@@ -960,13 +959,13 @@ def build():
          "(4) <b>Execution Slippage</b> (realized fill cost vs modeled STT+slippage bps).",
          "Monitoring <code>u_fused</code> and conformal coverage gives early warnings BEFORE P&amp;L bleeds!"),
         ("Q37", "Core", "How did you verify the code works properly? Walk me through your testing strategy.",
-         "Three layers: (1) <b>Unit &amp; Math-Invariant Tests</b> (<code>tests/test_dualalpha.py</code>, 7/7 pass in 0.75s): hard PiT leakage assertion, anonymizer regex coverage, delisted inclusion, Sobol indices summing to 1.0, DECAF simplex <code>Σb_k+u=1</code>, monotonic staleness decay, zero-NaN causality, and WAIT abstention trigger. "
+         "Three layers: (1) <b>Unit &amp; Math-Invariant Tests</b> (<code>tests/test_dualalpha.py</code>, 9/9 pass in 0.93s): hard PiT leakage assertion, anonymizer regex coverage, delisted inclusion, Sobol indices summing to 1.0, DECAF simplex <code>Σb_k+u=1</code>, asymmetric conflict prior, monotonic staleness decay, zero-NaN causality, and WAIT abstention trigger. "
          "(2) <b>Counterfactual Faithfulness Tests</b> (CF-1..CF-4) probing trained neural behavior under controlled interventions. "
          "(3) <b>End-to-End Smoke &amp; Artifact Integrity</b> generating CSV/JSON/MD/HTML outputs reproducibly.",
          "Testing mathematical invariants (like simplex sum &amp; monotonicity) is much stronger than just testing happy-path shapes."),
         ("Q38", "Medium", "Explain the separation between FastAPI backend and Streamlit dashboard.",
          "<code>app/api.py</code> exposes stateless, typed REST endpoints (<code>/health</code>, <code>/rag/query</code>, <code>/dcf/evaluate</code>, <code>/ablation/results</code>) with lazy-loaded index caching and strict Pydantic validation—ready for any frontend or scheduled client. "
-         "<code>app/dashboard.py</code> is a thin 4-tab Streamlit research UI reading the saved JSON bundle and caching RAG in memory. Core ML logic lives purely inside <code>dualalpha/</code> with zero web dependencies.",
+         "<code>streamlit_app.py</code> / <code>app/dashboard.py</code> is a live-deployed Streamlit Cloud UI (5d/20d switcher, DECAF simulator, PiT RAG, CG-DCF, and Live Stock Analyzer). Core ML logic lives cleanly inside <code>dualalpha/</code> with zero web dependencies.",
          "Clean layering makes the library reusable via CLI, notebooks, API, or cron jobs."),
         ("Q39", "Hard", "What security, compliance, and reliability safeguards are needed before real-money use?",
          "Data licensing (exchange-redistributed feeds &amp; official APIs instead of scraping/yfinance), strict RBAC/API auth, prompt-injection defense on untrusted corporate news/PDFs entering RAG/LLM extraction, immutable audit logs of every decision + cited page snapshot + model version hash, SEBI/regulatory disclaimer (decision-support, not automated advisory), and hard circuit breakers outside ML.",
@@ -1007,16 +1006,16 @@ def build():
 
     story.append(Paragraph("6.1  10 Exact Numbers to Memorize (Zero Guessing!)", ST["h2_teal"]))
     num_rows = [
-        [Paragraph("<b>OOS Accuracy / Macro-F1 (E10)</b>", ST["td_b"]), Paragraph("<b>0.477 / 0.338</b>", ST["td_teal"]), Paragraph("Highest across all main models E0–E10 (vs E0: 0.406 / 0.193).", ST["td"])],
-        [Paragraph("<b>Max Drawdown Protection</b>", ST["td_b"]), Paragraph("<b>-12.06% vs -28.18%</b>", ST["td_teal"]), Paragraph("More than halved drawdown vs passive Equal-Weight benchmark.", ST["td"])],
-        [Paragraph("<b>Best Stage 2 Forecaster</b>", ST["td_b"]), Paragraph("<b>PatchTST</b>", ST["td_b"]), Paragraph("Val RMSE 0.06156 (vs XGB 0.06420, GRU 0.07031, LSTM 0.07277); Test IC +0.0597.", ST["td"])],
-        [Paragraph("<b>Regime-Gate Isolation Proof</b>", ST["td_b"]), Paragraph("<b>ECE: 0.087 → 0.184</b>", ST["td_red"]), Paragraph("Breaking isolation (<code>E10-GateIso</code>) doubled calibration error &amp; cut Acc 2.0 pts.", ST["td"])],
-        [Paragraph("<b>ACI Conformal Coverage</b>", ST["td_b"]), Paragraph("<b>78.8% (target 80%)</b>", ST["td_teal"]), Paragraph("Mean interval width 0.1445; strictly delayed H-day residual updates.", ST["td"])],
-        [Paragraph("<b>Cost Drag (STT + Slippage)</b>", ST["td_b"]), Paragraph("<b>524 vs 2,654 bps/yr</b>", ST["td_b"]), Paragraph("E10 cut drag 80% vs XGBoost (E2) and 75% vs Softmax ECAF (E8a: 2,065 bps/yr).", ST["td"])],
-        [Paragraph("<b>Learned Decay Half-Lives</b>", ST["td_b"]), Paragraph("<b>3–5d vs 119–266d</b>", ST["td_b"]), Paragraph("Fast (tech 3.0, news 4.6, dl 5.0) vs Slow (fund 118.6, dcf 139.3, moat 266.3).", ST["td"])],
-        [Paragraph("<b>CF-1 Staleness Proof</b>", ST["td_b"]), Paragraph("<b>ρ_u=+1.00, ρ_b=-1.00</b>", ST["td_teal"]), Paragraph("u_fused rose 0.386 → 0.593 as slow belief fell 0.344 → 0.065 (+365 d).", ST["td"])],
-        [Paragraph("<b>CF-3 &amp; CF-4 Proofs</b>", ST["td_b"]), Paragraph("<b>rel 0.72→0.08 | IV -51.4%</b>", ST["td_teal"]), Paragraph("Noise spiked u (+0.099); guidance flip dropped IV ₹2,692→₹1,309 (top-2 Sobol).", ST["td"])],
-        [Paragraph("<b>Tests &amp; PiT Integrity</b>", ST["td_b"]), Paragraph("<b>7/7 PASS | 0 Leaks</b>", ST["td_teal"]), Paragraph("0.75s runtime; delisted <code>DIST_SIM</code> included; anonymizer drift = 0.0000.", ST["td"])],
+        [Paragraph("<b>5d &amp; 20d Gross Sharpe (E10)</b>", ST["td_b"]), Paragraph("<b>+0.817 (5d) | +1.461 (20d)</b>", ST["td_teal"]), Paragraph("Positive raw alpha across both horizons (vs E0: -0.605 / -0.512).", ST["td"])],
+        [Paragraph("<b>Max Drawdown Protection</b>", ST["td_b"]), Paragraph("<b>-2.75% vs -28.18%</b>", ST["td_teal"]), Paragraph("10× smaller drawdown than passive Equal-Weight (NetRet -1.70% vs -15.12%).", ST["td"])],
+        [Paragraph("<b>Best Stage 2 Forecaster</b>", ST["td_b"]), Paragraph("<b>PatchTST (5d) | XGB (20d)</b>", ST["td_b"]), Paragraph("5d Val RMSE 0.06156 (vs XGB 0.06420, GRU 0.07031, LSTM 0.07277); Test IC +0.0597.", ST["td"])],
+        [Paragraph("<b>Regime-Gate Isolation Proof</b>", ST["td_b"]), Paragraph("<b>ECE: 0.067 → 0.147</b>", ST["td_red"]), Paragraph("Breaking isolation (<code>E10-GateIso</code>) doubled calibration error &amp; cut NetSR (-0.71→-1.13).", ST["td"])],
+        [Paragraph("<b>ACI Conformal Coverage</b>", ST["td_b"]), Paragraph("<b>78.1% (target 80%)</b>", ST["td_teal"]), Paragraph("Mean interval width 0.1473; strictly delayed H-day residual updates.", ST["td"])],
+        [Paragraph("<b>Cost Drag (STT + Slippage)</b>", ST["td_b"]), Paragraph("<b>365 vs 2,654 bps/yr</b>", ST["td_b"]), Paragraph("E10 cut drag 86% vs XGBoost (E2) and 75% vs Softmax ECAF (E8a: 1,445 bps/yr).", ST["td"])],
+        [Paragraph("<b>Learned Decay Half-Lives</b>", ST["td_b"]), Paragraph("<b>3–5d vs 125–288d</b>", ST["td_b"]), Paragraph("Fast (tech 3.0, news 5.0, dl 5.0) vs Slow (fund 135.7, dcf 124.9, moat 288.2).", ST["td"])],
+        [Paragraph("<b>CF-1 Staleness Proof</b>", ST["td_b"]), Paragraph("<b>ρ_u=+1.00, ρ_b=-1.00</b>", ST["td_teal"]), Paragraph("u_fused rose 0.485 → 0.561 as slow belief fell 0.383 → 0.087 (+365 d).", ST["td"])],
+        [Paragraph("<b>CF-3 &amp; CF-4 Proofs</b>", ST["td_b"]), Paragraph("<b>rel 0.72→0.08 | IV -51.4%</b>", ST["td_teal"]), Paragraph("Noise spiked u (+0.043); guidance flip dropped IV ₹2,692→₹1,309 (top-2 Sobol).", ST["td"])],
+        [Paragraph("<b>Tests &amp; PiT Integrity</b>", ST["td_b"]), Paragraph("<b>9/9 PASS | 0 Leaks</b>", ST["td_teal"]), Paragraph("0.93s runtime; delisted <code>DIST_SIM</code> included; anonymizer drift = 0.0000.", ST["td"])],
     ]
     story.append(styled_table(["Metric", "Exact Value", "Why It Matters"], num_rows, [48, 37, 96], header_bg=NAVY, pad_v=3.2))
 
@@ -1027,7 +1026,7 @@ def build():
         [Paragraph("<i>\"I built a novel RAG + LSTM + FinBERT app.\"</i>", ST["td_red"]), Paragraph("<b>\"RAG, LSTM, and FinBERT are commodity building blocks; my contributions are DECAF (C1), CG-DCF (C2), and counterfactual/PiT audits (C3).\"</b>", ST["td_teal"])],
         [Paragraph("<i>\"My gating weights prove explainability.\"</i>", ST["td_red"]), Paragraph("<b>\"Weights aren't causality—I test faithfulness via 4 counterfactual perturbations (CF-1..CF-4), and transparently report CF-2 failed.\"</b>", ST["td_teal"])],
         [Paragraph("<i>\"I backtested using GPT-4 on 2020–2024 news.\"</i>", ST["td_red"]), Paragraph("<b>\"Closed APIs leak pre-training memory (Profit Mirage). I use deterministic/pinned open-weight models + entity anonymization.\"</b>", ST["td_teal"])],
-        [Paragraph("<i>\"Everything passed with positive Sharpe!\"</i>", ST["td_red"]), Paragraph("<b>\"In a -15.1% drawdown market, E10 had best Acc/F1 &amp; MDD (-12.1%), while high 5d STT costs wiped out +0.74 gross Sharpe on E10-Conf.\"</b>", ST["td_teal"])],
+        [Paragraph("<i>\"Everything passed with positive Sharpe!\"</i>", ST["td_red"]), Paragraph("<b>\"In a -15.1% drawdown market, E10 cut losses to -1.70% (-2.75% MDD) with +0.817 Gross Sharpe (5d) and +1.461 (20d).\"</b>", ST["td_teal"])],
         [Paragraph("<i>\"I used fixed 5% stop-loss rules.\"</i>", ST["td_red"]), Paragraph("<b>\"I separate EXIT_TECH (online ACI conformal bounds) from EXIT_THESIS (slow CG-DCF breakdown) plus non-overridable portfolio caps.\"</b>", ST["td_teal"])],
     ]
     story.append(styled_table(["Avoid Saying (Red Flag)", "Say This Instead (Senior Signal)"], snt_rows, [62, 119], header_bg=AMBER, pad_v=3.4))
@@ -1042,9 +1041,9 @@ def build():
     story.append(Paragraph("6.4  5-Minute Live Demo Flow (If Asked to Screen-Share)", ST["h2_teal"]))
     demo_rows = [
         [Paragraph("<b>Step 1</b>", ST["td_b"]), Paragraph("Open <code>outputs/report.html</code> in any browser → walk through the 4 interactive Plotly panels (Equity Curves, ECE/AURC bars, CF-1 curve, learned κ heatmap).", ST["td"])],
-        [Paragraph("<b>Step 2</b>", ST["td_b"]), Paragraph("Run <code>python -m unittest discover -s tests -v</code> live in terminal (takes &lt;1 sec, shows <b>7/7 OK</b> incl. PiT leakage &amp; DECAF simplex invariants).", ST["td"])],
-        [Paragraph("<b>Step 3</b>", ST["td_b"]), Paragraph("Open <code>dualalpha/fusion/decaf.py</code> lines 155–205 → point to the exact 3 lines for decay, asymmetric conflict, and DBF uncertainty reallocation.", ST["td"])],
-        [Paragraph("<b>Step 4</b>", ST["td_b"]), Paragraph("Open <code>outputs/EXPERIMENT_REPORT.md</code> → show E10-GateIso ECE doubling (0.087→0.184) &amp; CF-4 guidance flip (-51.4% IV) &amp; CF-2 honest fail.", ST["td"])],
+        [Paragraph("<b>Step 2</b>", ST["td_b"]), Paragraph("Run <code>python -m unittest discover -s tests -v</code> live in terminal (takes &lt;1 sec, shows <b>9/9 OK</b> incl. PiT leakage &amp; DECAF simplex invariants).", ST["td"])],
+        [Paragraph("<b>Step 3</b>", ST["td_b"]), Paragraph("Open <code>dualalpha/fusion/decaf.py</code> lines 155–210 → point to decay kernels, asymmetric conflict, and DBF uncertainty reallocation.", ST["td"])],
+        [Paragraph("<b>Step 4</b>", ST["td_b"]), Paragraph("Open your live Streamlit Cloud app → demo 5d/20d switcher, DECAF simulator, PiT RAG, CG-DCF Sobol, and Live Stock Analyzer.", ST["td"])],
     ]
     story.append(styled_table(["Demo Step", "What to Show on Screen (Zero Setup Risk)"], demo_rows, [21, 160], header_bg=TEAL, pad_v=3.2))
 
